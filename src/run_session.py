@@ -140,7 +140,8 @@ def run_session(task_struct, disp_struct):
     def flip_with_pd(label=None, trial=None):
         pd_flash.update()
         try:
-            return win.flip()
+            win.flip()
+            return core.getTime()
         except Exception as e:
             print(f"\n*** FLIP ERROR *** trial={trial}, phase={label}")
             raise
