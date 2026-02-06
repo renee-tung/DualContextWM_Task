@@ -38,7 +38,7 @@ def init_task_training():
     debug = int(input('Debug mode? 0=no, 1=yes:\n'))
     
     # Output folder
-    output_folder = Path('..') / 'patientData' / 'trainingLogs'
+    output_folder = Path(f'C:/Users/EMU - Behavior/Documents/MATLAB/PatientData/{sub_id}') / 'DualContextWM_Task' / 'trainingLogs'
     output_folder.mkdir(parents=True, exist_ok=True)
     
     file_name = f"{sub_id}_{datetime.now().strftime('%m-%d-%Y_%H-%M-%S')}"
@@ -275,8 +275,8 @@ def init_task_training():
     reward_source_rect = [-width/2 + 160, -height/2 + 0, -width/2 + 1120, -height/2 + 720]
     
     # photodiode square
-    box_size = height * 0.04
-    offset = height * 0.02  # inset margin
+    box_size = height * 0.15
+    offset = height * 0  # inset margin
     # Bottom-left corner position
     box_x = -width/2 + offset + box_size/2
     box_y = -height/2 + offset + box_size/2

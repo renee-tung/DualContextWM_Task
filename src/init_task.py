@@ -41,7 +41,7 @@ def init_task():
     debug = int(input('Debug mode? 0=no, 1=yes:\n'))
     
     # Output folder
-    output_folder = Path('..') / 'patientData' / 'taskLogs'
+    output_folder = Path(f'C:/Users/EMU - Behavior/Documents/MATLAB/PatientData/{sub_id}') / 'DualContextWM_Task' / 'taskLogs'
     output_folder.mkdir(parents=True, exist_ok=True)
     
     file_name = f"{sub_id}_{datetime.now().strftime('%m-%d-%Y_%H-%M-%S')}"
@@ -324,7 +324,7 @@ def init_task():
     ]
 
     # photodiode square
-    box_size = height * 0.04
+    box_size = height * 0.15
     offset = height * 0  # inset margin
     # Bottom-left corner position
     box_x = -width/2 + offset + box_size/2

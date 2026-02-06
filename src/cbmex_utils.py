@@ -89,6 +89,13 @@ def send_cbmex_comment(event, file_string, additional_text='', **kwargs):
         # Send the comment to blackrock
         cbpy.set_comment(comment, rgba_tuple=eventColor, instance=idx)
 
+        # also send taskid comment if event is 'start'
+        if event == 'start':
+            event_taskid = f'$TASKID {file_string}'
+            comment = f'{event_taskid}_NSP-{idx+1}'
+            cbpy.set_comment(comment, rgba_tuple=eventColor, instance=idx)
+
+
     
     # On stop, kill or error, close the link to the NSP
     if closeAfter:

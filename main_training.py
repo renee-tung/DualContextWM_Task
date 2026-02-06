@@ -12,6 +12,8 @@ from datetime import datetime
 from pathlib import Path
 import pickle
 import pandas as pd
+from dotenv import load_dotenv
+from glob import glob
 
 from psychopy import core, visual, event
 
@@ -34,6 +36,8 @@ from src.filter_picklable import filter_picklable
 basefolder = Path(__file__).parent.parent#.parent
 task_code_folder = basefolder / 'DualContextWM_Task' / 'src'
 os.chdir(task_code_folder)
+load_dotenv()
+LOG_PATH = os.getenv("LOG_PATH")
 
 def main():
     """Main function to run the verbal instruction training task."""
@@ -53,17 +57,11 @@ def main():
 
         from src.send_blackrock_comment import send_blackrock_comment
         
-        # Ensure log directory exists
-        log_dir = Path("..") / "patientData" / "neuralLogs_training"
-        log_dir.mkdir(parents=True, exist_ok=True)
-
-        LOG_PATH = log_dir / f"{task_struct['sub_id']}_log.csv"
-
-        if not LOG_PATH.exists():
-            df = pd.DataFrame(columns=["emu_id", "file_string"])
-            df.to_csv(LOG_PATH, index=False)
-
-        task_struct['log_path'] = LOG_PATH
+        if LOG_PATH is None:
+            raise ValueError("PATIENT LOG MUST BE SET FOR APPROPRIATE TASK LOGGING") 
+        
+        # set to current patient
+        task_struct['log_path'] = f"{LOG_PATH}/{task_struct['sub_id']}_log.csv"
     
     # Setting up EyeLink if required
     if task_struct['eye_link_mode']:

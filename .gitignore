@@ -8,3 +8,5 @@
 *.toc
 *.nev
 *.ns5
+.env
+cerebus*

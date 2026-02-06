@@ -27,6 +27,7 @@ from src.open_logfile import open_logfile
 from src.eye_link_setup import eye_link_setup
 from src.terminate_experiment import terminate_experiment
 from src.filter_picklable import filter_picklable
+from dotenv import load_dotenv
 
 # Set up base folder
 basefolder = Path(__file__).parent.parent#.parent
@@ -34,7 +35,9 @@ task_code_folder = basefolder / 'DualContextWM_Task' / 'src'
 os.chdir(task_code_folder)
 
 # log_dir = Path("..") / "patientData" / "neuralLogs"
-LOG_PATH = None ###
+# load environment
+load_dotenv()
+LOG_PATH = os.getenv("LOG_PATH")
 
 def main():
     """Main function to run the verbal instruction task, WM version."""
@@ -55,17 +58,8 @@ def main():
         from src.send_blackrock_comment import send_blackrock_comment
         
         if LOG_PATH is None:
-            # Ensure log directory exists
-            log_dir = Path("..") / "patientData" / "neuralLogs"
-            log_dir.mkdir(parents=True, exist_ok=True)
-
-            LOG_PATH = log_dir / f"{task_struct['sub_id']}_log.csv"
-
-            if not LOG_PATH.exists():
-                df = pd.DataFrame(columns=["emu_id", "file_string"])
-                df.to_csv(LOG_PATH, index=False)
-
-        task_struct['log_path'] = LOG_PATH
+            raise ValueError("PATIENT LOG MUST BE SET FOR APPROPRIATE TASK LOGGING")
+        task_struct['log_path'] = f"{LOG_PATH}/{task_struct['sub_id']}_log.csv"
     
     # Setting up EyeLink if required
     if task_struct['eye_link_mode']:
