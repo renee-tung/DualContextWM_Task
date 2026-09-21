@@ -59,28 +59,26 @@ def send_cbmex_comment(event, file_string, additional_text='', **kwargs):
     closeAfter = False
 
     # Adjust behavior on event
-    match event:
-        #tbgr
-        case 'start':  # On start, send a green start message
-            eventCode = f'$TASKSTART {file_string}'
-            eventColor = (0,0,255,0)#65280
-        case 'stop':   # On stop, send a pink stop message
-            eventCode = f'$TASKSTOP {file_string}'
-            eventColor =  (0,255,0,255)#16711935
-            closeAfter = True
-        case 'kill':  # On kill, send a red kill message
-            eventCode = f'$TASKKILL {file_string}'
-            eventColor = (0,0,0,255)#255
-            closeAfter = True
-        case 'error': # On error, send a red error message
-            eventCode = f'$TASKERR {file_string}'
-            eventColor = (0,0,0,255)#255
-            closeAfter = True
-        case 'annotate': # On annotate, send a blue generic event message
-            eventCode = additional_text
-            eventColor = (0,255,0,0)#16711680
-        case _:          # In any other case, send a white message with the event name as the message
-            eventCode = f'{event}-{file_string}'
+    if event == 'start':  # On start, send a green start message
+        eventCode = f'$TASKSTART {file_string}'
+        eventColor = (0,0,255,0)#65280
+    elif event == 'stop':  # On stop, send a pink stop message
+        eventCode = f'$TASKSTOP {file_string}'
+        eventColor = (0,255,0,255)#16711935
+        closeAfter = True
+    elif event == 'kill':  # On kill, send a red kill message
+        eventCode = f'$TASKKILL {file_string}'
+        eventColor = (0,0,0,255)#255
+        closeAfter = True
+    elif event == 'error':  # On error, send a red error message
+        eventCode = f'$TASKERR {file_string}'
+        eventColor = (0,0,0,255)#255
+        closeAfter = True
+    elif event == 'annotate':  # On annotate, send a blue generic event message
+        eventCode = additional_text
+        eventColor = (0,255,0,0)#16711680
+    else:  # In any other case, send a white message with the event name as the message
+        eventCode = f'{event}-{file_string}'
 
     for idx, _ in enumerate(PORT_NAMES):
         # combine event code with nsp suffix to sen d as comment
